@@ -1,0 +1,61 @@
+# Solvera Media Africa
+
+Static marketing site for Solvera Media Africa — a media, marketing, creative production, and brand management company. Tagline: **Creative Solutions. Measurable Impact.**
+
+Two pages, no build step, no framework. HTML, CSS, and a single vanilla script.
+
+## Pages
+
+| File | Contents |
+| --- | --- |
+| `index.html` | Home: hero, proof stats, services, why Solvera, approach, selected work, enquiry form |
+| `about.html` | Story, mission and vision, values |
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder so relative paths and form requests behave the way they will in production:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then visit `http://localhost:8080`.
+
+## Configure
+
+All public details live in `config.js` (`window.SOLVERA_CONFIG`). Leave a value as `""` to hide it.
+
+| Key | What it does |
+| --- | --- |
+| `email`, `phone`, `address` | Shown in the contact section and footer |
+| `social` | Instagram, LinkedIn, Facebook, X, YouTube, TikTok — full URLs |
+| `formEndpoint` | POST URL for the enquiry form (Formspree, Getform, Web3Forms, or your own backend) |
+| `logoLight`, `logoDark` | Optional logo files for dark and light backgrounds. Empty uses the text wordmark |
+
+The form validates in the browser (name, email, company, service, message of at least 20 characters, plus a honeypot field). If `formEndpoint` is empty, a valid submission is **not** sent and the page says so. With an endpoint set, the script POSTs `FormData` and expects a JSON response (`Accept: application/json`).
+
+## Images
+
+Photos live in `assets/images/`. Missing files fall back to the brand pattern; the caption on each frame names the expected path.
+
+| File | Used on |
+| --- | --- |
+| `hero.jpg` | Home hero |
+| `team.jpg` | Why Solvera |
+| `work-1.jpg` … `work-5.jpg` | Selected work (tiles marked “Concept” are placeholders) |
+| `og-share.jpg` | Open Graph / Twitter share image |
+| `about-hero.jpg`, `story-1.jpg`, `story-2.jpg` | About page |
+
+## Project layout
+
+```
+index.html      Home
+about.html      About
+styles.css      Design system and layout (Sora via Google Fonts)
+script.js       Nav, scroll reveals, contact details, form
+config.js       Contact, social, form endpoint, logos
+favicon.svg
+assets/images/
+```
+
+`script.js` has no dependencies. It handles the sticky header, mobile menu, scroll reveals, the footer year, broken-image fallbacks, and the enquiry form.
