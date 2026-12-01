@@ -259,16 +259,16 @@ button { font-family: inherit; }
   position: absolute; z-index: 2; top: 14px; left: 14px; background: var(--ivory); color: var(--navy);
   font-size: .64rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 2px;
 }
-.p1 { grid-column: span 7; } .p1 .frame { aspect-ratio: 16 / 11; }
-.p2 { grid-column: span 5; } .p2 .frame { aspect-ratio: 4 / 5; }
-.p3 { grid-column: span 4; } .p3 .frame { aspect-ratio: 3 / 4; }
-.p4 { grid-column: span 4; } .p4 .frame { aspect-ratio: 3 / 4; }
-.p5 { grid-column: span 4; } .p5 .frame { aspect-ratio: 3 / 4; }
+.p1, .p2, .p3, .p4, .p5 { grid-column: span 4; }
+.p1 .frame, .p2 .frame, .p3 .frame, .p4 .frame, .p5 .frame { aspect-ratio: 3 / 4; }
+.p4 { grid-column: 3 / span 4; }
+.p5 { grid-column: 7 / span 4; }
 @media (max-width: 900px) {
-  .p1, .p2 { grid-column: span 12; } .p3, .p4, .p5 { grid-column: span 6; }
-  .p2 .frame { aspect-ratio: 16 / 11; }
+  .p1, .p2, .p3, .p4, .p5 { grid-column: span 6; }
+  .p4 { grid-column: 1 / span 6; }
+  .p5 { grid-column: 7 / span 6; }
 }
-@media (max-width: 560px) { .p3, .p4, .p5 { grid-column: span 12; } .p3 .frame, .p4 .frame, .p5 .frame { aspect-ratio: 4 / 3; } }
+@media (max-width: 560px) { .p1, .p2, .p3, .p4, .p5 { grid-column: span 12; } .p1 .frame, .p2 .frame, .p3 .frame, .p4 .frame, .p5 .frame { aspect-ratio: 4 / 3; } }
 
 /* Final CTA */
 .cta-band { text-align: left; overflow: hidden; }
