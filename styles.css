@@ -203,13 +203,13 @@ button { font-family: inherit; }
   position: relative; transition: background .4s var(--ease), color .4s var(--ease);
 }
 .service .num { font-size: .75rem; font-weight: 600; color: var(--brown); letter-spacing: .14em; }
-.service svg { width: 40px; height: 40px; stroke: var(--orange); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin: 28px 0 24px; transition: transform .4s var(--ease); }
+.service-image { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; margin: 22px 0 24px; }
 .service h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: 12px; }
 .service p { color: var(--muted-light); font-size: .95rem; transition: color .4s; }
 .service::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--orange); transition: width .5s var(--ease); }
 .service:hover, .service:focus-within { background: var(--navy); color: var(--ivory); }
 .service:hover p { color: var(--muted-dark); }
-.service:hover svg { transform: translateY(-4px); }
+
 .service:hover::after { width: 100%; }
 @media (max-width: 960px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } }
