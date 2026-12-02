@@ -336,7 +336,7 @@ button { font-family: inherit; }
 .story-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 6vw, 100px); align-items: start; }
 .story-media { position: relative; }
 .story-media .frame.a { aspect-ratio: 3 / 4; width: 82%; }
-.story-media .frame.b { aspect-ratio: 1; width: 52%; position: absolute; right: 0; bottom: -40px; border: 8px solid var(--ivory); }
+.story-media .frame.b { aspect-ratio: 3 / 4; width: 52%; position: absolute; right: 0; bottom: -40px; border: 8px solid var(--ivory); }
 .story-copy p { color: var(--muted-light); font-size: 1.05rem; }
 [hidden] { display: none !important; }
 .story-copy p.lead-in { font-size: 1.35rem; font-weight: 600; color: var(--navy); line-height: 1.5; }
