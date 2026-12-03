@@ -41,10 +41,10 @@ Photos live in `assets/images/`. Missing files fall back to the brand pattern; t
 | File | Used on |
 | --- | --- |
 | `hero.jpg` | Home hero |
-| `team.jpg` | Why Solvera |
+| `team.png` | Why Solvera |
 | `work-1.jpg` … `work-5.jpg` | Selected work (tiles marked “Concept” are placeholders) |
 | `og-share.jpg` | Open Graph / Twitter share image |
-| `about-hero.jpg`, `story-1.jpg`, `story-2.jpg` | About page |
+| `about-hero.png`, `story-1-portrait.png`, `story-2.png` | About page |
 
 ## Project layout
 

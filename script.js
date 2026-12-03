@@ -19,6 +19,7 @@
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     navLinks.classList.toggle("open", open);
     doc.body.style.overflow = open ? "hidden" : "";
+    doc.body.classList.toggle("menu-open", open);
   }
   if (menuBtn) {
     menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
