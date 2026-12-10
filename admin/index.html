@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#142029">
+  <title>Enquiry Inbox | Solvera Media Africa</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a class="wordmark" href="/" aria-label="Solvera Media Africa home">Solvera<span>.</span><small>MEDIA AFRICA</small></a>
+      <button id="sign-out" class="button button-quiet" type="button" hidden>Sign out</button>
+    </header>
+
+    <section id="login-panel" class="login-panel" aria-labelledby="login-title">
+      <p class="eyebrow">Private workspace</p>
+      <h1 id="login-title">Enquiry inbox</h1>
+      <p class="intro">Sign in to review and manage enquiries sent through the Solvera website.</p>
+      <form id="login-form">
+        <label for="login-email">Admin email</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <p id="login-error" class="notice error" role="alert" hidden></p>
+        <button id="login-submit" class="button button-primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="inbox-panel" class="inbox-panel" aria-labelledby="inbox-title" hidden>
+      <div class="inbox-heading">
+        <div>
+          <p class="eyebrow">Solvera Media Africa</p>
+          <h1 id="inbox-title">Enquiry inbox</h1>
+          <p class="intro">Review messages and update their status.</p>
+        </div>
+        <label class="filter-label" for="status-filter">Show
+          <select id="status-filter">
+            <option value="all">All enquiries</option>
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="archived">Archived</option>
+          </select>
+        </label>
+      </div>
+      <p id="inbox-notice" class="notice" role="status" aria-live="polite"></p>
+      <div id="inquiry-list" class="inquiry-list"></div>
+    </section>
+
+    <footer class="admin-footer">Solvera Media Africa · Private admin area</footer>
+  </main>
+</body>
+</html>

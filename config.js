@@ -19,11 +19,8 @@ window.SOLVERA_CONFIG = {
     tiktok: ""
   },
 
-  // Contact form submission.
-  // Paste a Formspree / Getform / Web3Forms (or your own backend) endpoint URL.
-  // Example: "https://formspree.io/f/xxxxxxxx"
-  // While empty, the form validates but will NOT pretend to send.
-  formEndpoint: "https://formspree.io/f/xzegppje",
+  // Enquiry submissions are saved by the private MongoDB-backed Netlify Function.
+  enquiryEndpoint: "/.netlify/functions/inquiries",
 
   // Optional: path to a logo file once you add it (e.g. "assets/logo.svg").
   // Leave empty to show the text wordmark placeholder.

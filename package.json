@@ -1,0 +1,12 @@
+{
+  "name": "solvera-media-africa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mongodb": "^6.0.0"
+  }
+}

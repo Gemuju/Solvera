@@ -29,10 +29,10 @@ All public details live in `config.js` (`window.SOLVERA_CONFIG`). Leave a value 
 | --- | --- |
 | `email`, `phone`, `address` | Shown in the contact section and footer |
 | `social` | Instagram, LinkedIn, Facebook, X, YouTube, TikTok — full URLs |
-| `formEndpoint` | POST URL for the enquiry form (Formspree, Getform, Web3Forms, or your own backend) |
+| `enquiryEndpoint` | Netlify Function that saves enquiries into the private admin inbox |
 | `logoLight`, `logoDark` | Optional logo files for dark and light backgrounds. Empty uses the text wordmark |
 
-The form validates in the browser (name, email, company, service, message of at least 20 characters, plus a honeypot field). If `formEndpoint` is empty, a valid submission is **not** sent and the page says so. With an endpoint set, the script POSTs `FormData` and expects a JSON response (`Accept: application/json`).
+The form validates in the browser and saves enquiries through a Netlify Function. Enquiries are stored in MongoDB Atlas and reviewed at `/admin/`; Formspree is not used. See `BACKEND_SETUP.md` for the required MongoDB Atlas database and Netlify environment settings.
 
 ## Images
 
@@ -58,4 +58,4 @@ favicon.svg
 assets/images/
 ```
 
-`script.js` has no dependencies. It handles the sticky header, mobile menu, scroll reveals, the footer year, broken-image fallbacks, and the enquiry form.
+`script.js` has no dependencies. It handles the sticky header, mobile menu, scroll reveals, the footer year, broken-image fallbacks, and enquiry form validation/submission. `content-loader.js` loads the separate page sections before these behaviors start. The private enquiry inbox lives at `/admin/` and requires the setup in `BACKEND_SETUP.md`.

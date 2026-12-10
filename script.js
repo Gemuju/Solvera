@@ -96,7 +96,7 @@
     if (box.children.length) box.hidden = false;
     var group = box.closest("[data-social-group]"); if (group && box.children.length) group.hidden = false;
   });
-  doc.querySelectorAll("[data-needs-config]").forEach(function (n) { n.hidden = !!CFG.formEndpoint; });
+  doc.querySelectorAll("[data-needs-config]").forEach(function (n) { n.hidden = !!CFG.enquiryEndpoint; });
 
   /* ---------- Contact form ---------- */
   var form = doc.getElementById("enquiry-form");
@@ -145,24 +145,23 @@
 
     if (form.elements["website"] && form.elements["website"].value) return; // honeypot
 
-    if (!CFG.formEndpoint) {
-      show("info", "<strong>Form not connected yet.</strong> Your message was not sent. The site owner needs to add a form endpoint in <code>config.js</code> (<code>formEndpoint</code>). Until then, please use the contact details on this page if shown.");
+    if (!CFG.enquiryEndpoint) {
+      show("info", "<strong>The enquiry inbox is not connected yet.</strong> Your message was not sent. Please try again later.");
       return;
     }
 
     submitBtn.disabled = true; submitBtn.classList.add("loading"); btnText.textContent = "Sending…";
     var data = new FormData(form);
-    data.delete("website");
 
-    fetch(CFG.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+    fetch(CFG.enquiryEndpoint, { method: "POST", body: JSON.stringify(Object.fromEntries(data.entries())), headers: { "Content-Type": "application/json" } })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         form.reset();
-        show("success", "<strong>Thank you.</strong> Your enquiry has been sent. We’ll review it and get back to you.");
+        show("success", "<strong>Thank you.</strong> Your enquiry has been saved. We’ll review it and get back to you.");
         status.setAttribute("tabindex", "-1"); status.focus();
       })
       .catch(function () {
-        show("error", "<strong>Something went wrong.</strong> Your enquiry could not be sent. Please try again in a moment.");
+        show("error", "<strong>Something went wrong.</strong> Your enquiry could not be saved. Please try again in a moment.");
       })
       .finally(function () {
         submitBtn.disabled = false; submitBtn.classList.remove("loading"); btnText.textContent = "Send Project Enquiry";
