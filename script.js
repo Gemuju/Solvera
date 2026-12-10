@@ -1,6 +1,7 @@
 /* Solvera Media Africa — site behaviour (no dependencies) */
 (function () {
   "use strict";
+  function initSite() {
   var CFG = window.SOLVERA_CONFIG || {};
   var doc = document;
   doc.documentElement.classList.remove("no-js");
@@ -167,4 +168,7 @@
         submitBtn.disabled = false; submitBtn.classList.remove("loading"); btnText.textContent = "Send Project Enquiry";
       });
   });
+  }
+  if (window.SOLVERA_CONTENT_READY) initSite();
+  else document.addEventListener("solvera:content-ready", initSite, { once: true });
 })();
